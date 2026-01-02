@@ -1,0 +1,23 @@
+@host = http://localhost:4004/api/auth
+### Login Request to get jwt token
+POST /login
+Content-Type: application/json
+
+{
+    "email":"testuser@test.com",
+    "password":"password123"
+}
+
+@response
+{{
+  const body = response.parsedBody;
+  const token = body?.token;
+  if (token) {
+    $global.token = token;
+  }
+}}
+
+### Validate Token
+GET /validate
+Authorization: Bearer {{$global.token}}
+

@@ -1,0 +1,7 @@
+@host=http://localhost:4004/api-docs
+
+### Authentication Documentation
+GET /auth
+
+### Patient Service Documentation
+GET /patients

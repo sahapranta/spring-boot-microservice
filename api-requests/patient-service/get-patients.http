@@ -1,0 +1,44 @@
+@contentType = application/json
+@host = http://localhost:4004/api
+
+### Get Patients List
+GET /patients
+Authorization: Bearer {{$global.token}}
+
+
+### Create Patient
+# @name patient
+POST /patients
+Content-Type: {{ contentType }}
+Authorization: Bearer {{ $global.token }}
+
+{
+  "name": "John Kafka",
+  "email": "johnkafka@example.com",
+  "address": "123 Main St, Anytown, USA",
+  "dateOfBirth": "1990-01-01"
+}
+
+### Get Patient by ID
+# @ref patient
+GET /patients/{{ patient.id }}
+Authorization: Bearer {{ $global.token }}
+
+
+### Update Patient
+# @ref patient
+PUT /patients/{{ patient.id }}
+Content-Type: {{ contentType }}
+Authorization: Bearer {{ $global.token }}
+
+{
+  "name": "John Doe Updated 3",
+  "email": "john.hello09@example.com",
+  "address": "123 Main St, Anytown, USA",
+  "dateOfBirth": "1990-01-01"
+}
+
+### Delete Patient
+# @ref patient
+DELETE /patients/{{ patient.id }}
+Authorization: Bearer {{ $global.token }}
